@@ -1,40 +1,76 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liên hệ | AUTOGEAR</title>
-   <link rel="stylesheet" href="../css/all.css">
-<script src="../js/main.js" defer></script>
+    <link rel="stylesheet" href="./css/all.css">
+    <script src="../js/main.js" defer></script>
 </head>
+
 <body>
-<header class="header">
-    <a href="index.html" class="logo">AUTO<span>GEAR</span></a>
-    <nav class="nav" id="nav"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a><a class="active" href="contact.html">Liên hệ</a></nav>
-    <div class="header-actions"><a href="cart.html">Giỏ hàng</a><a href="login.html" class="login-link">Đăng nhập</a><button class="menu-toggle" id="menuToggle">☰</button></div>
-</header>
+    <header class="header">
+        <a href="index.html" class="logo">AUTO<span>GEAR</span></a>
+        <nav class="nav" id="nav"><a href="index.html">Trang chủ</a><a href="products.html">Sản phẩm</a><a
+                href="about.html">Giới thiệu</a><a class="active" href="contact.html">Liên hệ</a></nav>
+        <div class="header-actions"><a href="cart.html">Giỏ hàng</a><a href="login.html" class="login-link">Đăng
+                nhập</a><button class="menu-toggle" id="menuToggle">☰</button></div>
+    </header>
 
-<main>
-    <section class="page-banner"><p class="eyebrow">CHÚNG TÔI LUÔN SẴN SÀNG HỖ TRỢ</p><h1>LIÊN HỆ</h1><p>Gửi câu hỏi hoặc lời nhắn cho AUTOGEAR.</p></section>
-    <section class="section contact-layout">
-        <div class="contact-info">
-            <p class="eyebrow">THÔNG TIN LIÊN HỆ</p><h2>KẾT NỐI VỚI CHÚNG TÔI</h2>
-            <div class="contact-item"><strong>Địa chỉ</strong><p>Hà Nội, Việt Nam</p></div>
-            <div class="contact-item"><strong>Hotline</strong><p>1900 0000</p></div>
-            <div class="contact-item"><strong>Email</strong><p>support@autogear.vn</p></div>
-            <div class="contact-item"><strong>Thời gian làm việc</strong><p>08:00 – 17:30, Thứ 2 đến Thứ 7</p></div>
+    <main>
+        <section class="page-banner">
+            <p class="eyebrow">CHÚNG TÔI LUÔN SẴN SÀNG HỖ TRỢ</p>
+            <h1>LIÊN HỆ</h1>
+            <p>Gửi câu hỏi hoặc lời nhắn cho AUTOGEAR.</p>
+        </section>
+        <section class="section contact-layout">
+            <div class="contact-info">
+                <p class="eyebrow">THÔNG TIN LIÊN HỆ</p>
+                <h2>KẾT NỐI VỚI CHÚNG TÔI</h2>
+                <div class="contact-item"><strong>Địa chỉ</strong>
+                    <p>Hà Nội, Việt Nam</p>
+                </div>
+                <div class="contact-item"><strong>Hotline</strong>
+                    <p>1900 0000</p>
+                </div>
+                <div class="contact-item"><strong>Email</strong>
+                    <p>support@autogear.vn</p>
+                </div>
+                <div class="contact-item"><strong>Thời gian làm việc</strong>
+                    <p>08:00 – 17:30, Thứ 2 đến Thứ 7</p>
+                </div>
+            </div>
+            <form class="form-card demo-form">
+                <h2>GỬI TIN NHẮN</h2>
+                <label>Họ và tên</label><input type="text" placeholder="Nhập họ và tên" required>
+                <label>Email</label><input type="email" placeholder="Nhập email" required>
+                <label>Chủ đề</label><input type="text" placeholder="Bạn cần hỗ trợ gì?" required>
+                <label>Nội dung</label><textarea rows="5" placeholder="Nhập nội dung tin nhắn..." required></textarea>
+                <button type="submit" class="btn full-btn">GỬI LIÊN HỆ</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div><a href="index.html" class="logo">AUTO<span>GEAR</span></a>
+                <p>Phụ kiện ô tô dành cho phong cách lái xe hiện đại.</p>
+            </div>
+            <div>
+                <h3>Liên kết</h3><a href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a>
+            </div>
+            <div>
+                <h3>Hỗ trợ</h3><a href="cart.html">Giỏ hàng</a><a href="contact.html">Liên hệ</a>
+            </div>
+            <div>
+                <h3>Liên hệ</h3>
+                <p>support@autogear.vn</p>
+                <p>1900 0000</p>
+            </div>
         </div>
-        <form class="form-card demo-form">
-            <h2>GỬI TIN NHẮN</h2>
-            <label>Họ và tên</label><input type="text" placeholder="Nhập họ và tên" required>
-            <label>Email</label><input type="email" placeholder="Nhập email" required>
-            <label>Chủ đề</label><input type="text" placeholder="Bạn cần hỗ trợ gì?" required>
-            <label>Nội dung</label><textarea rows="5" placeholder="Nhập nội dung tin nhắn..." required></textarea>
-            <button type="submit" class="btn full-btn">GỬI LIÊN HỆ</button>
-        </form>
-    </section>
-</main>
-
-<footer class="footer"><div class="footer-grid"><div><a href="index.html" class="logo">AUTO<span>GEAR</span></a><p>Phụ kiện ô tô dành cho phong cách lái xe hiện đại.</p></div><div><h3>Liên kết</h3><a href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a></div><div><h3>Hỗ trợ</h3><a href="cart.html">Giỏ hàng</a><a href="contact.html">Liên hệ</a></div><div><h3>Liên hệ</h3><p>support@autogear.vn</p><p>1900 0000</p></div></div><p class="copyright">© 2026 AUTOGEAR. All rights reserved.</p></footer>
+        <p class="copyright">© 2026 AUTOGEAR. All rights reserved.</p>
+    </footer>
 </body>
+
 </html>
