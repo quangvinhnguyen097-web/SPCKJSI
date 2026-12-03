@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chi tiết sản phẩm | AUTOGEAR</title>
+    <link rel="stylesheet" href="../css/all.css" />
+    <script src="js/cart.js" defer></script>
+</head>
+<body>
+<header class="header">
+    <a href="index.html" class="logo">AUTO<span>GEAR</span></a>
+    <nav class="nav" id="nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="products.html">Sản phẩm</a>
+        <a href="about.html">Giới thiệu</a>
+        <a href="contect.html">Liên hệ</a>
+        <a href="./admin.html">Quản Lý</a>
+    </nav>
+    <div class="header-actions">
+        <a href="cart.html">Giỏ hàng</a>
+        <a href="login.html" class="login-link">Đăng nhập</a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+</header>
+
+<main class="section">
+    <p class="breadcrumb"><a href="index.html">Trang chủ</a> / <a href="products.html">Sản phẩm</a> / Chi tiết</p>
+    <div class="detail-layout" id="detail-container">
+        <!-- Nội dung sản phẩm sẽ load ở đây -->
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <a href="./index.html" class="logo">AUTO<span>GEAR</span></a>
+            <p>Phụ kiện ô tô dành cho phong cách lái xe hiện đại.</p>
+        </div>
+        <div>
+            <h3>Liên kết</h3>
+            <a href="./products.html">Sản phẩm</a>
+            <a href="./about.html">Giới thiệu</a>
+        </div>
+        <div>
+            <h3>Hỗ trợ</h3>
+            <a href="./cart.html">Giỏ hàng</a>
+            <a href="./connect.html">Liên hệ</a>
+        </div>
+        <div>
+            <h3>Liên hệ</h3>
+            <p>support@autogear.vn</p>
+            <p>1900 0000</p>
+        </div>
+    </div>
+    <p class="copyright">© 2026 AUTOGEAR. All rights reserved.</p>
+</footer>
+
+<script>
+// Danh sách sản phẩm giống bên trên (bạn có thể lưu ra file JSON rồi gọi ajax, hoặc tạm đặt ở đây)
+const productList = [
+    {
+        id: "AG-CAM-001",
+        name: "Camera hành trình 4K",
+        price: 2490000,
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000",
+        category: "THIẾT BỊ CÔNG NGHỆ",
+        code: "AG-CAM-001",
+        description: "Camera hành trình chất lượng cao, thiết kế nhỏ gọn, hỗ trợ ghi lại hành trình và nâng cao sự tiện lợi khi sử dụng xe.",
+        status: "Còn hàng",
+        warranty: "12 tháng"
+    },
+    {
+        id: "AG-BCVL-001",
+        name: "Bọc vô lăng cao cấp",
+        price: 450000,
+        image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000",
+        category: "NỘI THẤT",
+        code: "AG-BCVL-001",
+        description: "Bọc vô lăng bằng chất liệu cao cấp giúp nâng cao trải nghiệm lái.",
+        status: "Còn hàng",
+        warranty: "6 tháng"
+    }
+    // Bạn có thể thêm sản phẩm khác tương tự vào đây
+];
+
+// Hàm lấy tham số id từ URL
+function getProductId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('id');
+}
+
+// Hiển thị sản phẩm lên trang detail
+function renderProductDetail(product) {
+    const container = document.getElementById('detail-container');
+    if(!product) {
+        container.innerHTML = "<p>Sản phẩm không tồn tại.</p>";
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="detail-image"><img src="${product.image}" alt="${product.name}"></div>
+        <div class="detail-info">
+            <p class="eyebrow">${product.category}</p>
+            <h1>${product.name}</h1>
+            <p class="price detail-price">${product.price.toLocaleString('vi-VN')}₫</p>
+            <p class="muted">Mã sản phẩm: ${product.code}</p>
+            <p>${product.description}</p>
+            <div class="detail-line"><strong>Tình trạng:</strong> ${product.status}</div>
+            <div class="detail-line"><strong>Bảo hành:</strong> ${product.warranty}</div>
+            <div class="detail-line"><strong>Danh mục:</strong> ${product.category}</div>
+            <label class="quantity-label">Số lượng</label>
+            <input class="quantity-input" type="number" value="1" min="1" />
+            <button id="addToCartBtn" class="btn">THÊM VÀO GIỎ HÀNG</button>
+        </div>
+        <div class="description">
+            <h2>MÔ TẢ SẢN PHẨM</h2>
+            <p>${product.description}</p>
+            <p><strong>Lưu ý:</strong> Thông số và giá trong website là dữ liệu minh họa cho dự án học tập.</p>
+        </div>
+    `;
+
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+        const quantity = parseInt(document.querySelector('.quantity-input').value);
+        if(quantity < 1){
+            alert('Số lượng phải lớn hơn 0!');
+            return;
+        }
+        addToCart({...product, quantity});
+        alert(`${product.name} đã được thêm vào giỏ hàng!`);
+    });
+}
+
+// Hàm thêm vào giỏ như đã hẹn ở bên cart.js, nếu chưa có bạn thêm lại nhé
+// Mình để tạm ở đây
+function getCart() {
+    let cart = localStorage.getItem('autogear_cart');
+    return cart ? JSON.parse(cart) : [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem('autogear_cart', JSON.stringify(cart));
+}
+
+function addToCart(product) {
+    let cart = getCart();
+    let found = cart.find(item => item.id === product.id);
+    if(found) {
+        found.quantity += product.quantity;
+    } else {
+        cart.push(product);
+    }
+    saveCart(cart);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    const id = getProductId();
+    const product = productList.find(p => p.id === id);
+    renderProductDetail(product);
+});
+</script>
+</body>
+</html>

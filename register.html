@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Đăng Ký</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./css/register.css">
+    <script src="register.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        Trang Đăng Ký
+    </div>
+
+
+    <div class="content">
+
+        <form id="register-form">
+
+
+            <div class="user-details">
+
+
+                <div class="input-box">
+                    <span class="details">Nhập Họ Và Tên</span>
+                    <input 
+                        type="text"
+                        name="fullName"
+                        placeholder="Nhập Họ Và Tên"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+                    <span class="details">Ngày sinh</span>
+                    <input 
+                        type="date"
+                        name="birthdate"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+                    <span class="details">Tên Đăng Nhập</span>
+                    <input 
+                        type="text"
+                        name="username"
+                        placeholder="Nhập Tên Đăng Nhập"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+                    <span class="details">Email</span>
+                    <input 
+                        type="email"
+                        name="email"
+                        placeholder="Nhập Email"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+                    <span class="details">Số điện thoại</span>
+                    <input 
+                        type="text"
+                        name="phoneNumber"
+                        placeholder="Nhập số điện thoại"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+                    <span class="details">Mật khẩu</span>
+                    <input 
+                        type="password"
+                        name="password"
+                        placeholder="Nhập Mật Khẩu"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+                    <span class="details">
+                        Xác minh mật khẩu
+                    </span>
+
+                    <input 
+                        type="password"
+                        name="confirmPassword"
+                        placeholder="Xác minh mật khẩu"
+                        required>
+                </div>
+
+
+                <div class="input-box">
+
+                    <span class="details">
+                        Giới tính
+                    </span>
+
+                    <select name="gender" required>
+
+                        <option value="">
+                            -- Chọn giới tính --
+                        </option>
+
+                        <option value="Male">
+                            Nam
+                        </option>
+
+                        <option value="Female">
+                            Nữ
+                        </option>
+
+                        <option value="Other">
+                            Khác
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="button">
+
+
+                <p>
+                    Đã có tài khoản?
+                    <a href="login.html">
+                        Đăng nhập
+                    </a>
+                </p>
+
+
+                <button 
+                    type="button"
+                    onclick="dangKy()">
+
+                    Đăng Ký
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
